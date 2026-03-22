@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.5",
+    "@types/crypto-js": "^4.2.2",
+    "crypto-js": "^4.2.0",
+    "gray-matter": "^4.0.3"
+  }
+}

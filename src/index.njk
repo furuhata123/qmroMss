@@ -1,0 +1,104 @@
+---
+title: trash
+---
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{{ title }}</title>
+    </head>
+    <style>
+        body{
+            background: black;
+            color:white;
+        }
+        .post {
+            white-space: pre-line;
+
+            word-wrap: break-word;
+        }
+
+        .encrypted {
+            color: #666;
+        }
+
+        @media screen and (min-width: 1024px) {
+            #content{
+                max-width: 60%;
+            }
+        }
+    </style>
+    <body>
+        <div id="lock">
+            <input type="password" id="pw">
+            <button onclick="decrypt()">enter</button>
+        </div>
+
+        <div id="content">
+            {% for post in collections.vent %}
+                <p>
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    ---</p>
+                <div class="post">
+                    
+                    <div class="encrypted" data-content="{{ post.templateContent | striptags | trim }}">
+                        {{ post.templateContent | safe }}
+                    </div>
+                </div>
+                <p>---
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                    -----
+                </p>
+            {% endfor %}
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/crypto-js@4.1.1/crypto-js.js"></script>
+
+        <script>
+            function decrypt() {
+                const password = document
+                    .getElementById('pw')
+                    .value;
+                const elements = document.querySelectorAll('.encrypted');
+
+                elements.forEach(el => {
+                    let rawContent = el.getAttribute('data-content');
+
+                    const cipherText = rawContent
+                        .replace(/<[^>]+>/g, '')
+                        .trim();
+
+                    try {
+                        const bytes = CryptoJS
+                            .AES
+                            .decrypt(cipherText, password);
+                        const originalText = bytes.toString(CryptoJS.enc.Utf8);
+
+                        if (originalText) {
+                            el.innerHTML = originalText;
+                            el.style.color = "inherit";
+                        }
+                    } catch (e) {
+                        console.error("这一条解密失败了:", e);
+                    }
+                });
+            }
+        </script>
+    </body>
+
+</html>
